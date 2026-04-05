@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════
+   AGENTLAND — THE REVEAL
+   Dark design system: 5-layer depth, film grain, glow
+   ═══════════════════════════════════════════════════════ */
+
+@theme inline {
+  --color-base: #09090B;
+  --color-surface: #111113;
+  --color-elevated: #1A1A1F;
+  --color-border: #2A2A30;
+  --color-border-subtle: #1F1F24;
+
+  --color-text-primary: #EDEDED;
+  --color-text-secondary: #A1A1A1;
+  --color-text-muted: #666666;
+
+  --color-accent: #6366F1;
+  --color-accent-glow: #6366F180;
+  --color-accent-dim: #6366F140;
+
+  --font-sans: var(--font-space-grotesk);
+}
+
+/* ── Base reset ─────────────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: #09090B;
+  color: #EDEDED;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: #09090B;
+  color: #EDEDED;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Film Grain Overlay ─────────────────────────── */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* ── Glow effects ───────────────────────────────── */
+
+.glow-indigo {
+  text-shadow:
+    0 0 20px rgba(99, 102, 241, 0.5),
+    0 0 40px rgba(99, 102, 241, 0.25),
+    0 0 80px rgba(99, 102, 241, 0.12);
+}
+
+.glow-indigo-strong {
+  text-shadow:
+    0 0 30px rgba(99, 102, 241, 0.5),
+    0 0 60px rgba(99, 102, 241, 0.25),
+    0 0 120px rgba(99, 102, 241, 0.18);
+}
+
+.glow-box {
+  box-shadow:
+    0 0 20px rgba(99, 102, 241, 0.25),
+    0 0 60px rgba(99, 102, 241, 0.08),
+    inset 0 0 20px rgba(99, 102, 241, 0.03);
+}
+
+/* ── Gradient text helper ───────────────────────── */
+
+.gradient-text {
+  background: linear-gradient(135deg, #6366F1 0%, #818CF8 50%, #A5B4FC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #EDEDED 0%, #A1A1A1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glass card ─────────────────────────────────── */
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(26, 26, 31, 0.8) 0%,
+    rgba(17, 17, 19, 0.9) 100%
+  );
+  border: 1px solid #2A2A30;
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+}
+
+/* ── CTA button ─────────────────────────────────── */
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 32px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-decoration: none;
+}
+
+.cta-primary {
+  background: white;
+  color: #09090B;
+  border: none;
+}
+
+.cta-primary:hover {
+  background: #EDEDED;
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 30px rgba(255, 255, 255, 0.15),
+    0 0 60px rgba(99, 102, 241, 0.1);
+}
+
+.cta-ghost {
+  background: transparent;
+  color: #6366F1;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.cta-ghost:hover {
+  border-color: #6366F1;
+  background: rgba(99, 102, 241, 0.1);
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+}
+
+/* ── Selection ──────────────────────────────────── */
+
+::selection {
+  background: rgba(99, 102, 241, 0.25);
+  color: #EDEDED;
+}
+
+/* ── Scrollbar ──────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A30;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}
